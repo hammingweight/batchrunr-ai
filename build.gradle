@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'io.github.hammingweight'
-version = System.getenv('VERSION') ?: '0.0.1-SNAPSHOT'
+version = System.getenv('VERSION') ?: '0.0.1'
 description = 'A Spring Batch library to evaluate LLM applications'
 
 java {
@@ -34,6 +34,7 @@ dependencies {
 	api 'org.springframework.boot:spring-boot-starter-actuator:[4.0.3,5.0.0)'
 	api 'org.springframework.boot:spring-boot-starter-batch:[4.0.3,5.0.0)'
 	api 'org.springframework.boot:spring-boot-starter-jdbc:[4.0.3,5.0.0)'
+	api 'org.mlflow:mlflow-client:3.10.0'
 	testImplementation 'org.springframework.ai:spring-ai-starter-model-ollama:1.1.0'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test:3.5.6'
 	testImplementation 'org.mockito:mockito-core:5.17.0'

@@ -1,4 +1,4 @@
-package io.github.hammingweight.batchrunr_ai;
+package io.github.hammingweight.batchrunrai;
 
 import org.junit.jupiter.api.Test;
 
