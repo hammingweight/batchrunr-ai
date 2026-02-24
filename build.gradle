@@ -57,7 +57,7 @@ publishing {
 			pom {
 				name = project.name
 				description = project.description
-				url = 'https://github.com/hammingweight/similarity-evaluator'
+				url = 'https://github.com/hammingweight/batchrunr-ai'
 
 				licenses {
 					license {
@@ -75,9 +75,9 @@ publishing {
 				}
 
 				scm {
-					connection = 'scm:git:git://github.com/hammingweight/similarity-evaluator.git'
-					developerConnection = 'scm:git:ssh://git@github.com/hammingweight/similarity-evaluator.git'
-					url = 'https://github.com/hammingweight/similarity-evaluator'
+					connection = 'scm:git:git://github.com/hammingweight/batchrunr-ai.git'
+					developerConnection = 'scm:git:ssh://git@github.com/hammingweight/batchrunr-ai.git'
+					url = 'https://github.com/hammingweight/batchrunr-ai'
 				}
 			}
 		}
@@ -87,7 +87,7 @@ publishing {
 		// GitHub Packages
 		maven {
 			name = 'GitHubPackages'
-			url = uri('https://maven.pkg.github.com/hammingweight/similarity-evaluator')
+			url = uri('https://maven.pkg.github.com/hammingweight/batchrunr-ai')
 			credentials {
 				username = project.findProperty('gpr.user') ?: System.getenv('GITHUB_ACTOR')
 				password = project.findProperty('gpr.key') ?: System.getenv('GITHUB_TOKEN')
