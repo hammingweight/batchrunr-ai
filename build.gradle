@@ -1,0 +1,97 @@
+plugins {
+	id 'java-library'
+	id 'maven-publish'
+}
+
+group = 'io.github.hammingweight'
+version = System.getenv('VERSION') ?: '0.0.1-SNAPSHOT'
+description = 'A Spring Batch library to evaluate LLM applications'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+// Build sources and javadoc jars
+tasks.register('sourcesJar', Jar) {
+	archiveClassifier.set('sources')
+	from sourceSets.main.allSource
+}
+
+tasks.register('javadocJar', Jar) {
+	dependsOn tasks.named('javadoc')
+	archiveClassifier.set('javadoc')
+	from(tasks.named('javadoc'))
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	api 'org.springframework.ai:spring-ai-model:[1.1.0,2.0.0)'
+	api 'org.springframework.boot:spring-boot-starter-actuator:[4.0.3,5.0.0)'
+	api 'org.springframework.boot:spring-boot-starter-batch:[4.0.3,5.0.0)'
+	api 'org.springframework.boot:spring-boot-starter-jdbc:[4.0.3,5.0.0)'
+	testImplementation 'org.springframework.ai:spring-ai-starter-model-ollama:1.1.0'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test:3.5.6'
+	testImplementation 'org.mockito:mockito-core:5.17.0'
+	testImplementation 'org.springframework.boot:spring-boot-h2console:4.0.3'
+	testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test:4.0.3'
+	testImplementation 'org.springframework.boot:spring-boot-starter-batch-test:4.0.3'
+	testImplementation 'org.springframework.boot:spring-boot-starter-jdbc-test:4.0.3'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.12.2'
+        testRuntimeOnly 'com.h2database:h2:2.4.240'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+// Configure publications and publish to the project-local build repo only
+publishing {
+	publications {
+		mavenJava(MavenPublication) {
+			from components.java
+			pom {
+				name = project.name
+				description = project.description
+				url = 'https://github.com/hammingweight/similarity-evaluator'
+
+				licenses {
+					license {
+						name = 'The Apache License, Version 2.0'
+						url = 'http://www.apache.org/licenses/LICENSE-2.0.txt'
+					}
+				}
+
+				developers {
+					developer {
+						id = 'hammingweight'
+						name = 'Carl Meijer'
+						url = 'https://github.com/hammingweight'
+					}
+				}
+
+				scm {
+					connection = 'scm:git:git://github.com/hammingweight/similarity-evaluator.git'
+					developerConnection = 'scm:git:ssh://git@github.com/hammingweight/similarity-evaluator.git'
+					url = 'https://github.com/hammingweight/similarity-evaluator'
+				}
+			}
+		}
+	}
+
+	repositories {
+		// GitHub Packages
+		maven {
+			name = 'GitHubPackages'
+			url = uri('https://maven.pkg.github.com/hammingweight/similarity-evaluator')
+			credentials {
+				username = project.findProperty('gpr.user') ?: System.getenv('GITHUB_ACTOR')
+				password = project.findProperty('gpr.key') ?: System.getenv('GITHUB_TOKEN')
+			}
+		}
+	}
+}
